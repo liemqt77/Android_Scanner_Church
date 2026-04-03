@@ -1,0 +1,11 @@
+<resources>
+
+    <string name="app_name">Jemaat GBI Lebakwangi</string>
+
+    <string-array name="data_jemaat">
+        <item>GBI-LW-JMT0001 | Williem</item>
+        <item>GBI-LW-JMT0002 | Budi</item>
+        <item>GBI-LW-JMT0003 | Sinta</item>
+    </string-array>
+
+</resources>
