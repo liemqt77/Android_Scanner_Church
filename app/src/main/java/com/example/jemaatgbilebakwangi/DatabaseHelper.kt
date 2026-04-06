@@ -138,4 +138,26 @@ class DatabaseHelper(context: Context) :
         cursor.close()
         return list
     }
+    fun getKehadiranByTanggal(tanggal: String): List<Triple<String, String, String>> {
+        val list = mutableListOf<Triple<String, String, String>>()
+        val db = readableDatabase
+
+        val cursor = db.rawQuery(
+            "SELECT id_jemaat, tanggal, jam FROM kehadiran WHERE tanggal = ?",
+            arrayOf(tanggal)
+        )
+
+        while (cursor.moveToNext()) {
+            val id = cursor.getString(0)
+            val tgl = cursor.getString(1)
+            val jam = cursor.getString(2)
+
+            list.add(Triple(id, tgl, jam))
+        }
+
+        cursor.close()
+        db.close()
+
+        return list
+    }
 }
